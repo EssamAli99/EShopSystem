@@ -1,0 +1,39 @@
+﻿@model IEnumerable<EShop.Domain.Entities.Product>
+
+@{
+    ViewData["Title"] = "Product Catalog";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Our Products</h1>
+        <span class="badge bg-info text-dark">Logged in as: @User.Identity?.Name</span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No products found. Make sure the API is running and has data.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Name</h5>
+                            <p class="card-text text-muted">@item.Description</p>
+                            <h4 class="text-primary">@item.Price.ToString("C")</h4>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 d-grid">
+                            <button class="btn btn-outline-success">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
