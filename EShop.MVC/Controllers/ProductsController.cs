@@ -1,11 +1,9 @@
 ﻿using EShop.Domain.Entities;
 using EShop.MVC.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EShop.MVC.Controllers;
 
-[Authorize]
 public class ProductsController : BaseController
 {
     public ProductsController(ApiService apiService) : base(apiService) { }

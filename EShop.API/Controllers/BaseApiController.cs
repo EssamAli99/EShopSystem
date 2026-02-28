@@ -1,4 +1,4 @@
-﻿using EShop.Application.Common;
+﻿using EShop.Shared.Common;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EShop.API.Controllers;

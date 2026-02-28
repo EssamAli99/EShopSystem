@@ -1,9 +1,9 @@
-﻿using EShop.Application.Common;
+﻿using EShop.Shared.Common;
 using System.Net.Http.Headers;
 
 namespace EShop.MVC.Services;
 
-public class ApiService 
+public class ApiService
 {
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly IHttpContextAccessor _httpContextAccessor;

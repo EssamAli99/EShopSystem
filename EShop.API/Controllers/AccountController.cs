@@ -1,4 +1,4 @@
-﻿using EShop.Application.DTOs;
+﻿using EShop.Shared.DTOs;
 using EShop.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 

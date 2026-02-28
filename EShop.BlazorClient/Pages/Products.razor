@@ -1,0 +1,67 @@
+@page "/products"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@inject HttpClient Http
+@inject ILocalStorageService LocalStorageService
+@using System.Net.Http.Headers
+
+
+<PageTitle>Products</PageTitle>
+
+<h1>Products</h1>
+
+<p>This component demonstrates fetching data from the server.</p>
+
+@if (products == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <div class="alert alert-danger">@ErrorMessage</div>
+    }
+
+    <div class="row">
+        @foreach (var product in products)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">@product.Description</p>
+                        <h6 class="card-subtitle mb-2 text-muted">@product.Price.ToString("C")</h6>
+                        <span class="badge bg-primary">@product.Category</span>
+                        <small class="text-muted">Stock: @product.StockQuantity</small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<ProductDto>? products;
+    private string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var result = await Http.GetFromJsonAsync<Result<List<ProductDto>>>("api/products");
+            if (result != null && result.IsSuccess)
+            {
+                products = result.Value;
+            }
+            else
+            {
+                ErrorMessage = result?.Errors?.FirstOrDefault() ?? "Failed to load products.";
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Error: {ex.Message}";
+        }
+    }
+}

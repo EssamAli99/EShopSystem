@@ -1,7 +1,4 @@
 using EShop.MVC.Services;
-using EShop.MVC.Validators;
-using FluentValidation;
-using FluentValidation.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,7 +10,7 @@ builder.Services.AddScoped<ApiService>();
 // Register HttpClient to communicate with the API
 builder.Services.AddHttpClient("EShopAPI", client =>
 {
-    client.BaseAddress = new Uri("https://localhost:44372/"); 
+    client.BaseAddress = new Uri("https://localhost:44372/");
 });
 
 // Configure local Cookie Authentication for the MVC App
@@ -26,9 +23,6 @@ builder.Services.AddAuthentication("EShopCookie")
     });
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddValidatorsFromAssemblyContaining<RegisterViewModelValidator>();
-builder.Services.AddFluentValidationAutoValidation();
-builder.Services.AddFluentValidationClientsideAdapters();
 var app = builder.Build();
 
 app.UseStaticFiles();

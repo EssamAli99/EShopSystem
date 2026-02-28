@@ -4,4 +4,5 @@
   <Project Path="EShop.Domain/EShop.Domain.csproj" />
   <Project Path="EShop.Infrastructure/EShop.Infrastructure.csproj" />
   <Project Path="EShop.MVC/EShop.MVC.csproj" />
+  <Project Path="EShop.Shared/EShop.Shared.csproj" />
 </Solution>

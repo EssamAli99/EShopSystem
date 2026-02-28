@@ -1,8 +1,7 @@
-﻿using EShop.Application.Common;
-using EShop.Application.DTOs;
-using EShop.Application.Interfaces;
+﻿using EShop.Application.Interfaces;
 using EShop.Domain.Entities;
-using FluentValidation;
+using EShop.Shared.Common;
+using EShop.Shared.DTOs;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -16,23 +15,14 @@ public class AuthService : IAuthService
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IConfiguration _configuration;
-    private readonly IValidator<RegisterDto> _registerValidator;
-    public AuthService(UserManager<ApplicationUser> userManager, IConfiguration configuration, IValidator<RegisterDto> registerValidator)
+    public AuthService(UserManager<ApplicationUser> userManager, IConfiguration configuration)
     {
         _userManager = userManager;
         _configuration = configuration;
-        _registerValidator = registerValidator;
     }
 
     public async Task<Result<AuthResponseDto>> RegisterAsync(RegisterDto model)
     {
-        var validationResult = await _registerValidator.ValidateAsync(model);
-        if (!validationResult.IsValid)
-        {
-            var errors = validationResult.Errors.Select(e => e.ErrorMessage).ToList();
-            return Result<AuthResponseDto>.Failure(errors);
-        }
-
         var userExists = await _userManager.FindByEmailAsync(model.Email);
         if (userExists != null)
             return Result<AuthResponseDto>.Failure(["A user with this email already exists."]);
@@ -91,7 +81,7 @@ public class AuthService : IAuthService
         var token = new JwtSecurityToken(
             issuer: _configuration["JwtSettings:Issuer"],
             audience: _configuration["JwtSettings:Audience"],
-            expires: DateTime.Now.AddHours(3),
+            expires: DateTime.UtcNow.AddHours(3),
             claims: authClaims,
             signingCredentials: new SigningCredentials(authSigningKey, SecurityAlgorithms.HmacSha256)
         );

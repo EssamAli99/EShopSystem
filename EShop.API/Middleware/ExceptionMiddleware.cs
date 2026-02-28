@@ -1,4 +1,4 @@
-﻿using EShop.Application.Common;
+﻿using EShop.Shared.Common;
 using System.Net;
 using System.Text.Json;
 

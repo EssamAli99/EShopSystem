@@ -1,5 +1,5 @@
-﻿using EShop.Application.Common;
-using EShop.Application.DTOs;
+﻿using EShop.Shared.Common;
+using EShop.Shared.DTOs;
 
 namespace EShop.Application.Interfaces;
 

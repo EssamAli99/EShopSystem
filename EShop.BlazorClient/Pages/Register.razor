@@ -1,0 +1,73 @@
+@page "/register"
+@inject IAuthService AuthService
+@inject NavigationManager NavigationManager
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Register</h2>
+
+                @if (!string.IsNullOrEmpty(ErrorMessage))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @ErrorMessage
+                    </div>
+                }
+
+                <EditForm Model="RegisterModel" OnValidSubmit="HandleRegister">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                             <div class="form-floating">
+                                <InputText id="firstName" class="form-control" @bind-Value="RegisterModel.FirstName" placeholder="John" />
+                                <label for="firstName">First Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <InputText id="lastName" class="form-control" @bind-Value="RegisterModel.LastName" placeholder="Doe" />
+                                <label for="lastName">Last Name</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <InputText id="email" class="form-control" @bind-Value="RegisterModel.Email" placeholder="name@example.com" />
+                        <label for="email">Email Address</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <InputText id="password" type="password" class="form-control" @bind-Value="RegisterModel.Password" placeholder="Password" />
+                        <label for="password">Password</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 btn-lg">Register</button>
+                </EditForm>
+            </div>
+             <div class="card-footer text-center py-3">
+                <p class="mb-0">Already have an account? <a href="login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private RegisterDto RegisterModel = new();
+    private string? ErrorMessage;
+
+    private async Task HandleRegister()
+    {
+        var result = await AuthService.RegisterAsync(RegisterModel);
+        if (result.IsSuccess)
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            ErrorMessage = result.Errors?.FirstOrDefault() ?? "Registration failed.";
+        }
+    }
+}

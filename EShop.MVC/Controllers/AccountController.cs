@@ -1,4 +1,4 @@
-﻿using EShop.Application.DTOs;
+﻿using EShop.Shared.DTOs;
 using EShop.MVC.Models;
 using EShop.MVC.Services;
 using Microsoft.AspNetCore.Authentication;
